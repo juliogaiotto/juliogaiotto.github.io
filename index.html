@@ -106,8 +106,24 @@
     <footer class="flex-collumn center" style="display:none;">
         <p><small><a href="https://translate.google.com/translate?sl=pt-br&tl=en&u=juliogaiotto.github.io" target="_blank">
             <i class="fa-solid fa-language fa-fw"></i> Translate with Google Translate</a></small></p> 
+            <p>Seu IP é: <strong id="meu-ip">Carregando...</strong></p>
     </footer>
-    
+    <script>
+        async function obterIP() {
+        try {
+            const response = await fetch('https://api.ipify.org?format=json');
+            const data = await response.json();
+            
+            // Insere o IP dentro da tag <strong id="meu-ip">
+            document.getElementById('meu-ip').textContent = data.ip;
+        } catch (error) {
+            document.getElementById('meu-ip').textContent = "Erro ao carregar";
+        }
+        }
+
+        // Executa a função automaticamente assim que o HTML carregar
+        document.addEventListener('DOMContentLoaded', obterIP);
+    </script>
     <script src="assets/js/scripts.js" defer></script>
 </body>
 
